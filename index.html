@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Egide Voyages - Safaris au Rwanda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script  src="script.js" defer></script>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+         <img src="image/lg.png">
+                <h1>Egide<span>Voyages</span></h1>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home" class="active">Accueil</a></li>
+                    <li><a href="#safaris">Safaris</a></li>
+                    <li><a href="#about">À Propos</a></li>
+                    <li><a href="#gallery">Galerie</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Safaris Inoubliables au Rwanda</h2>
+            <p>Découvrez la biodiversité unique du Rwanda avec nos safaris personnalisés. Rencontrez les gorilles de montagne, explorez les parcs nationaux et vivez une aventure africaine authentique.</p>
+            <a href="#safaris" class="btn">Découvrir nos safaris</a>
+        </div>
+    </section>
+
+    <!-- Safari Categories Section -->
+    <section class="safari-categories" id="safaris">
+        <div class="container">
+            <div class="section-title">
+                <h2>Safaris Disponibles</h2>
+                <p>Choisissez parmi nos safaris exceptionnels au Rwanda et personnalisez votre expérience selon vos préférences.</p>
+            </div>
+            
+            <div class="category-cards">
+                <div class="category-card" data-category="akagera">
+                    <img src="image/p4.png" alt="Parc National de l'Akagera">
+                    <div class="category-info">
+                        <h3>Akagera Sur Mesure</h3>
+                        <p>Explorez le dernier sanctuaire de savane du Rwanda, abritant les "Big Five" africains dans un paysage de lacs et de marais.</p>
+                        <button class="btn select-category" data-category="akagera">Voir les options</button>
+                    </div>
+                </div>
+                
+                <div class="category-card" data-category="volcans">
+                    <img src="image/p5.jfif" alt="Parc National des Volcans">
+                    <div class="category-info">
+                        <h3>Parc des Volcans</h3>
+                        <p>Rencontrez les majestueux gorilles de montagne et explorez les volcans des Virunga dans une expérience unique au monde.</p>
+                        <button class="btn select-category" data-category="volcans">Voir les options</button>
+                    </div>
+                </div>
+                
+                <div class="category-card" data-category="nyungwe">
+                    <img src="image/p6.jfif" alt="Parc National de Nyungwe">
+                    <div class="category-info">
+                        <h3>Parc National de Nyungwe</h3>
+                        <p>Découvrez la forêt tropicale préservée de Nyungwe, ses chimpanzés et sa célèbre canopée walkway.</p>
+                        <button class="btn select-category" data-category="nyungwe">Voir les options</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section (Hidden by default) -->
+    <section class="booking-section" id="bookingSection">
+        <div class="container">
+            <button class="back-button" id="backToCategories">
+                <i class="fas fa-arrow-left"></i> Retour aux safaris
+            </button>
+            
+            <div class="section-title">
+                <h2 id="categoryTitle">Sélectionnez une activité</h2>
+                <p id="categoryDescription">Choisissez parmi les activités disponibles et personnalisez votre réservation</p>
+            </div>
+            
+            <div class="booking-container">
+                <div class="activity-selection" id="activitySelection">
+                    <!-- Activities will be loaded here dynamically -->
+                </div>
+                
+                <div class="booking-form">
+                    <h3 style="color: var(--dark-green); margin-bottom: 20px;">Personnalisez Votre Réservation</h3>
+                    
+                    <div class="form-group">
+                        <label for="booking-date">Date de départ souhaitée :</label>
+                        <div class="date-input">
+                            <input type="date" id="booking-date" required>
+                            <div class="availability-check" id="checkAvailability">Vérifier la disponibilité</div>
+                        </div>
+                        <div id="availabilityResult" class="availability-result"></div>
+                    </div>
+                    
+                    <div class="participants-section">
+                        <h4>Participants</h4>
+                        
+                        <div class="participants-category">
+                            <h5>Adultes Internationaux</h5>
+                            <div class="participants-row">
+                                <div class="counter">
+                                    <button id="decreaseAdultInt">-</button>
+                                    <span id="adultIntCount">0</span>
+                                    <button id="increaseAdultInt">+</button>
+                                </div>
+                                <div class="price-display" id="adultIntPrice">0€</div>
+                            </div>
+                        </div>
+                        
+                        <div class="participants-category">
+                            <h5>Adultes Résidents EAC</h5>
+                            <div class="participants-row">
+                                <div class="counter">
+                                    <button id="decreaseAdultRes">-</button>
+                                    <span id="adultResCount">0</span>
+                                    <button id="increaseAdultRes">+</button>
+                                </div>
+                                <div class="price-display" id="adultResPrice">0€</div>
+                            </div>
+                        </div>
+                        
+                        <div class="participants-category">
+                            <h5>Adultes Citoyens EAC</h5>
+                            <div class="participants-row">
+                                <div class="counter">
+                                    <button id="decreaseAdultEAC">-</button>
+                                    <span id="adultEACCount">0</span>
+                                    <button id="increaseAdultEAC">+</button>
+                                </div>
+                                <div class="price-display" id="adultEACPrice">0€</div>
+                            </div>
+                        </div>
+                        
+                        <div class="participants-category">
+                            <h5>Citoyens Rwandais</h5>
+                            <div class="participants-row">
+                                <div class="counter">
+                                    <button id="decreaseAdultRw">-</button>
+                                    <span id="adultRwCount">0</span>
+                                    <button id="increaseAdultRw">+</button>
+                                </div>
+                                <div class="price-display" id="adultRwPrice">0€</div>
+                            </div>
+                        </div>
+                        
+                        <div class="participants-category">
+                            <h5>Enfants (4-12 ans)</h5>
+                            <div class="participants-row">
+                                <div class="counter">
+                                    <button id="decreaseChild">-</button>
+                                    <span id="childCount">0</span>
+                                    <button id="increaseChild">+</button>
+                                </div>
+                                <div class="price-display" id="childPrice">0€</div>
+                            </div>
+                        </div>
+                        
+                        <div class="participants-category">
+                            <h5>Bébés (0-3 ans)</h5>
+                            <div class="participants-row">
+                                <div class="counter">
+                                    <button id="decreaseInfant">-</button>
+                                    <span id="infantCount">0</span>
+                                    <button id="increaseInfant">+</button>
+                                </div>
+                                <div class="price-display" id="infantPrice">Gratuit</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="transport">Transport (véhicule 7 places) :</label>
+                        <div class="price-display" id="transportPrice">0€</div>
+                        <p style="font-size: 14px; color: var(--dark-gray); margin-top: 5px;">Coût fixe par véhicule, partagé entre tous les participants</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Autres frais organisationnels :</label>
+                        <div id="additionalFees"></div>
+                    </div>
+                    
+                    <div class="total-section">
+                        <h3>Total de votre réservation</h3>
+                        <div class="total-price" id="totalPrice">0€</div>
+                        
+                        <div class="breakdown-details" id="breakdownDetails">
+                            <!-- Breakdown will be populated here -->
+                        </div>
+                        
+                        <button class="btn" style="margin-top: 20px; width: 100%;" id="bookNow">Réserver Maintenant</button>
+
+                    </div>
+                </div>
+                 
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>À Propos de Egide Voyages</h2>
+                <p>Votre partenaire de confiance pour des voyages inoubliables au Rwanda depuis plus de 10 ans.</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Notre Engagement pour le Tourisme Durable</h2>
+                    <p>Fondée en 2013, Egide Voyages s'est spécialisée dans l'organisation de safaris responsables au Rwanda. Notre mission est de créer des expériences authentiques qui respectent la biodiversité exceptionnelle du pays et soutiennent les communautés locales.</p>
+                    <p>Nous nous engageons à promouvoir un tourisme durable qui bénéficie à la conservation des parcs nationaux et au développement économique des populations locales. Nos guides sont tous des experts locaux certifiés, passionnés par le patrimoine naturel et culturel du Rwanda.</p>
+                    <p>Nous offrons une variété de services, des treks gorilles aux safaris classiques, toutes conçues pour créer des souvenirs mémorables tout en respectant l'environnement et les communautés.</p>
+                    <a href="#contact" class="btn">Contactez-nous</a>
+                </div>
+                
+                <div class="about-image">
+                   <img src="image/it.png" alt="Parc National de l'Akagera">               
+                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Galerie Photos</h2>
+                <p>Quelques moments capturés lors de nos safaris et treks au Rwanda.</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="image/c1.png" alt="Gorilles de montagne">
+                </div>
+                <div class="gallery-item">
+                    <img src="image/c2.png" alt="Gorilles de montagne">
+                </div>
+                 <div class="gallery-item">
+                    <img src="image/c3.png" alt="Gorilles de montagne">
+                </div>
+                 <div class="gallery-item">
+                    <img src="image/c4.png" alt="Gorilles de montagne">
+                </div>
+                <div class="gallery-item">
+                    <img src="image/c5.png" alt="Gorilles de montagne">
+                </div>
+                <div class="gallery-item">
+                    <img src="image/c6.png" alt="Gorilles de montagne">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contactez-Nous</h2>
+                <p>Nous sommes là pour répondre à toutes vos questions et vous aider à planifier votre voyage de rêve au Rwanda.</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Nos Coordonnées</h3>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Adresse</h4>
+                            <p>123 Avenue du Tourisme, Kigali, Rwanda</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Téléphone</h4>
+                            <p>+250 788 123 456</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@egidevoyages.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Heures d'ouverture</h4>
+                            <p>Lun - Ven: 8h00 - 18h00<br>Samedi: 9h00 - 14h00</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/710800242315863?ref=_xav_ig_profile_page_web_bt"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/evasion2gide/"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <div class="Egid ltd">
+                 <a href="https://www.egidevoyages.com/" class="btn">Evasion D'Egide LTD </a>
+
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Envoyez-nous un message</h3>
+                    
+                    <div class="form-group">
+                        <label for="name">Nom complet :</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email :</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message :</label>
+                        <textarea id="message" rows="5" required></textarea>
+                    </div>
+                    
+                    <button class="btn" style="width: 100%;" id="sendMessage">Envoyer le message</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>Egide Voyages</h3>
+                    <p>Votre partenaire de confiance pour des expériences de safari authentiques
+                         et responsables au Rwanda depuis plus de 10 ans.</p>
+                <img src="image/logo.png" alt="Parc National de l'Akagera">
+
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Liens Rapides</h3>
+                    <ul>
+                        <li><a href="#home">Accueil</a></li>
+                        <li><a href="#safaris">Safaris</a></li>
+                        <li><a href="#about">À Propos</a></li>
+                        <li><a href="#gallery">Galerie</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Nos Destinations</h3>
+                    <ul>
+                        <li><a href="#" data-category="akagera">Parc National de l'Akagera</a></li>
+                        <li><a href="#" data-category="volcans">Parc National des Volcans</a></li>
+                        <li><a href="#" data-category="nyungwe">Parc National de Nyungwe</a></li>
+                        <li><a href="#">Lac Kivu</a></li>
+                        <li><a href="#">Musée du Génocide</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Inscrivez-vous pour recevoir nos offres spéciales et les dernières actualités.</p>
+                    <div class="form-group" style="margin-top: 15px;">
+                        <input type="email" placeholder="Votre email" style="padding: 10px; width: 100%;">
+                        <button class="btn" style="margin-top: 10px; padding: 10px 20px; width: 100%;">S'abonner</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Egide Voyages. Tous droits réservés. | Conçu avec passion pour le Rwanda</p>
+            </div>
+        </div>
+    </footer>
+
+    
+</body>
+</html>
